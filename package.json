@@ -7,7 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "schema:pull": "graphql-codegen --config codegen.schema.ts",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "typecheck": "tsc --noEmit",
+    "predev": "npm run codegen",
+    "prebuild": "npm run codegen",
+    "pretypecheck": "npm run codegen"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -16,10 +22,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
+    "@graphql-codegen/schema-ast": "^7.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "graphql": "^17.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
